@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Your Plan — FitGenius</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+</head>
+<body class="result-body">
+
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <div class="logo">FIT<span>GENIUS</span></div>
+    <a href="/" class="back-link">← New Assessment</a>
+  </header>
+
+  <!-- Loading overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-inner">
+      <div class="spinner-ring"></div>
+      <p>Generating your personalised plan…</p>
+    </div>
+  </div>
+
+  <main id="resultMain" class="result-main" style="display:none">
+
+    <!-- Hero Banner -->
+    <section class="hero-banner" id="heroBanner">
+      <div class="hero-content">
+        <p class="hero-label">Your Personalised Plan</p>
+        <h1 class="hero-name" id="heroName"></h1>
+        <p class="hero-plantype" id="heroPlanType"></p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-val" id="statBMI"></span>
+          <span class="stat-label">BMI</span>
+          <span class="stat-sub" id="statBMICat"></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-val" id="statTDEE"></span>
+          <span class="stat-label">TDEE (kcal)</span>
+          <span class="stat-sub">Daily burn</span>
+        </div>
+        <div class="stat-card accent">
+          <span class="stat-val" id="statTarget"></span>
+          <span class="stat-label">Target (kcal)</span>
+          <span class="stat-sub">Goal calories</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Macros -->
+    <section class="section-card macros-section">
+      <h2 class="section-title">Daily Macros</h2>
+      <div class="macros-grid">
+        <div class="macro-item protein">
+          <div class="macro-circle" id="macroProteinCircle">
+            <span id="macroProtein"></span><small>g</small>
+          </div>
+          <p>Protein</p>
+        </div>
+        <div class="macro-item carbs">
+          <div class="macro-circle" id="macroCarbsCircle">
+            <span id="macroCarbs"></span><small>g</small>
+          </div>
+          <p>Carbs</p>
+        </div>
+        <div class="macro-item fat">
+          <div class="macro-circle" id="macroFatCircle">
+            <span id="macroFat"></span><small>g</small>
+          </div>
+          <p>Fats</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workout Plan -->
+    <section class="section-card workout-section">
+      <h2 class="section-title">🏋️ Workout Plan — <span id="workoutName"></span></h2>
+      <p class="workout-tip" id="workoutTip"></p>
+      <div class="workout-days" id="workoutDays"></div>
+    </section>
+
+    <!-- Diet Plan -->
+    <section class="section-card diet-section">
+      <h2 class="section-title">🥗 Diet Plan — <span id="dietName"></span></h2>
+      <div class="meals-grid" id="mealsGrid"></div>
+      <div class="foods-row">
+        <div class="foods-box eat">
+          <h3>✅ Eat More</h3>
+          <ul id="foodsEat"></ul>
+        </div>
+        <div class="foods-box avoid">
+          <h3>❌ Avoid</h3>
+          <ul id="foodsAvoid"></ul>
+        </div>
+        <div class="foods-box water">
+          <h3>💧 Hydration</h3>
+          <p id="hydration"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Share / Print -->
+    <div class="action-row">
+      <button onclick="window.print()" class="action-btn print-btn">🖨️ Print Plan</button>
+      <a href="/" class="action-btn restart-btn">🔄 Start Over</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>FitGenius © 2025 — For informational purposes only. Always consult a healthcare professional.</p>
+  </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/result.js') }}"></script>
+</body>
+</html>

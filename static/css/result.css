@@ -1,0 +1,287 @@
+/* ═══════════════════════════════════════════════
+   FitGenius — Result Page Styles
+   ═══════════════════════════════════════════════ */
+
+/* ── Loading Overlay ─────────────────────────────── */
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999;
+}
+.loading-inner { text-align: center; }
+.spinner-ring {
+  width: 56px; height: 56px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 18px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-inner p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ── Back link ───────────────────────────────────── */
+.back-link {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 50px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.back-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── Result main ─────────────────────────────────── */
+.result-main {
+  flex: 1;
+  padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeUp 0.5s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section Cards ───────────────────────────────── */
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+}
+.section-title {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 22px;
+  color: var(--text);
+}
+
+/* ── Hero Banner ─────────────────────────────────── */
+.hero-banner {
+  background: linear-gradient(135deg, #111118 0%, #1a1a2e 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.hero-name {
+  font-family: var(--font-head);
+  font-size: 3rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.hero-plantype {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+.hero-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.stat-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 110px;
+  gap: 2px;
+}
+.stat-card.accent { border-color: var(--accent); background: rgba(232,255,60,0.07); }
+.stat-val {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.stat-card.accent .stat-val { color: var(--accent); }
+.stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.stat-sub   { font-size: 0.72rem; color: #555566; }
+
+/* ── Macros ──────────────────────────────────────── */
+.macros-grid {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.macro-item {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.macro-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head);
+  font-size: 2.2rem;
+  letter-spacing: 0.04em;
+  position: relative;
+  border: 3px solid transparent;
+}
+.macro-circle small { font-size: 1rem; font-family: var(--font-body); margin-top: 8px; }
+.macro-item.protein .macro-circle { background: rgba(232,90,90,0.12);  border-color: #e85a5a; color: #e85a5a; }
+.macro-item.carbs   .macro-circle { background: rgba(232,255,60,0.10); border-color: var(--accent); color: var(--accent); }
+.macro-item.fat     .macro-circle { background: rgba(60,255,213,0.10); border-color: var(--accent2); color: var(--accent2); }
+.macro-item p { color: var(--text-muted); }
+
+/* ── Workout Days ────────────────────────────────── */
+.workout-tip {
+  background: rgba(232,255,60,0.07);
+  border-left: 3px solid var(--accent);
+  padding: 10px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.workout-days { display: flex; flex-direction: column; gap: 12px; }
+.workout-day-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 110px 130px 1fr;
+  align-items: start;
+  gap: 16px;
+}
+.wd-day  { font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+.wd-type {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent2);
+  padding-top: 2px;
+}
+.wd-exercises { list-style: none; }
+.wd-exercises li {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  padding: 2px 0;
+}
+.wd-exercises li::before { content: "· "; color: var(--accent); }
+
+/* ── Meals Grid ──────────────────────────────────── */
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.meal-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+.meal-name {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent2);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.meal-options { list-style: none; }
+.meal-options li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 3px 0;
+  border-bottom: 1px solid var(--border);
+}
+.meal-options li:last-child { border-bottom: none; }
+.meal-options li::before { content: "• "; color: var(--accent2); }
+
+/* ── Foods Row ───────────────────────────────────── */
+.foods-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+.foods-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+.foods-box h3 { font-size: 0.88rem; margin-bottom: 12px; font-weight: 600; }
+.foods-box.eat   h3 { color: #6ddd6d; }
+.foods-box.avoid h3 { color: var(--accent3); }
+.foods-box.water h3 { color: var(--accent2); }
+.foods-box ul { list-style: none; }
+.foods-box li {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  padding: 3px 0;
+}
+.foods-box.water p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ── Action Row ──────────────────────────────────── */
+.action-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.action-btn {
+  border-radius: 50px;
+  padding: 13px 30px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.print-btn {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+.restart-btn {
+  background: var(--accent);
+  border: none;
+  color: #0a0a0f;
+}
+.action-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 700px) {
+  .hero-banner { flex-direction: column; }
+  .hero-stats  { width: 100%; justify-content: space-around; }
+  .workout-day-card { grid-template-columns: 1fr; gap: 6px; }
+  .foods-row  { grid-template-columns: 1fr; }
+  .section-card { padding: 22px 18px; }
+}
+
+@media print {
+  .bg-orb, .site-header, .action-row, .site-footer { display: none !important; }
+  body { background: white; color: black; }
+  .section-card, .hero-banner { border-color: #ccc; background: white; box-shadow: none; }
+}
